@@ -1,0 +1,17 @@
+---
+# Personal workspace setup automation.
+# @file The generation of security keys tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Import SSH Tasks
+  ansible.builtin.import_tasks:
+    file: security/ssh.yml
+  when: configuration.security.install.ssh | default(false)
+  tags: [security, ssh]
+
+- name: Import GPG Tasks
+  ansible.builtin.import_tasks:
+    file: security/gpg.yml
+  when: configuration.security.install.gpg | default(false)
+  tags: [security, gpg]

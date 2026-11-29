@@ -6,22 +6,20 @@
 
 - name: Install Development Essentials for Linux
   when: ansible_facts.system == "Linux"
-  ignore_errors: true
   block:
-    - name: Install Build-Essential
+    - name: Install Build-Essential for Linux
       ansible.builtin.package:
         name: build-essential
         state: present
-      become: true
+      become: "{{ ansible_pkg_requires_become }}"
 
 - name: Install Development Essentials for MacOS
   when: ansible_facts.system == "Darwin"
-  ignore_errors: true
   block:
-    - name: Install Command Line Tools
+    - name: Install Command Line Tools for MacOS
       ansible.builtin.include_role:
         name: elliotweiser.osx-command-line-tools
 
-    - name: Install Homebrew
+    - name: Install Homebrew for MacOS
       ansible.builtin.include_role:
         name: geerlingguy.mac.homebrew

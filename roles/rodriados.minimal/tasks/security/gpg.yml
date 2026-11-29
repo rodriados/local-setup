@@ -1,0 +1,34 @@
+---
+# Personal workspace setup automation.
+# @file The generation of GPG signing keys tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install GPG
+  ansible.builtin.package:
+    name: gnupg
+    state: present
+  become: "{{ ansible_pkg_requires_become }}"
+
+- name: Import GPG Private Key
+  ansible.builtin.command:
+    cmd: gpg --batch --import
+    stdin: "{{ configuration.security.gpg_import_private_key }}"
+  when: configuration.security.gpg_import_private_key is defined
+  no_log: true
+
+- name: Generate GPG Signing Key
+  ansible.builtin.script:
+    cmd: gpg-generate-signing-key.sh
+  environment:
+    ANSIBLE_USER_NAME: "{{ configuration.user.name }}"
+    ANSIBLE_USER_EMAIL: "{{ configuration.user.email }}"
+    ANSIBLE_GPG_PASSPHRASE: "{{ security_gpg_passphrase | default('', true) }}"
+    ANSIBLE_GPG_ALGORITHM: "{{ security_gpg_algorithm | default('default') }}"
+    ANSIBLE_GPG_EXPIRY: "{{ security_gpg_expire | default('never') }}"
+    ANSIBLE_GPG_USAGE: "{{ security_gpg_usage | default('sign') }}"
+  register:
+    security_gpg_secret_key_ids: _task.result.stdout_lines | default([])
+  changed_when: _task.result.rc == 9
+  failed_when: _task.result.rc not in [0, 9]
+  no_log: true

@@ -5,26 +5,33 @@
 # @copyright 2026-present Rodrigo Siqueira
 
 - name: Import Development Essentials Tasks
-  ansible.builtin.include_tasks:
+  ansible.builtin.import_tasks:
     file: essentials.yml
-  when: essentials.install | default(false)
+  when: configuration.essentials.install | default(false)
   tags: essentials
 
 - name: Install Packages
   ansible.builtin.package:
-    name: "{{ item }}"
+    name: "{{ packages_basic + packages_additional }}"
     state: present
-  loop: "{{ universal + extras }}"
   vars:
-    universal: "{{ default_packages | default([]) }}"
-    extras: "{{ extra_packages | default([]) }}"
-  become: "{{ ansible_facts.pkg_mgr != 'homebrew' }}"
-  ignore_errors: true
+    packages_additional: "{{ configuration.packages.additional | default([]) }}"
+  become: "{{ ansible_pkg_requires_become }}"
+  when: configuration.packages.install | default(false)
+  tags: packages
 
-- name: Import Git Tasks
+- name: Import Security Tasks
+  ansible.builtin.include_tasks:
+    file: security.yml
+  when: >
+    configuration.security.install.ssh | default(false) or
+    configuration.security.install.gpg | default(false)
+  tags: [security, ssh, gpg]
+
+- name: Install and Configure Git
   ansible.builtin.include_tasks:
     file: git.yml
-  when: git.install | default(false)
+  when: configuration.git.install | default(false)
   tags: git
 
 - name: Install Terminal Tools

@@ -1,0 +1,33 @@
+---
+# Personal workspace setup automation.
+# @file The generation of SSH keys tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install SSH
+  ansible.builtin.package:
+    name: ssh
+    state: present
+  become: "{{ ansible_pkg_requires_become }}"
+
+- name: Set SSH Variables
+  ansible.builtin.set_fact:
+    security_ssh_directory: "{{ ansible_user_home }}/.ssh"
+    security_ssh_key_name: >-
+      id_{{ security_ssh_algorithm }}{{ security_ssh_key_suffix }}
+
+- name: Create SSH Directory
+  ansible.builtin.file:
+    path: "{{ security_ssh_directory }}"
+    state: directory
+    mode: "0700"
+
+- name: Generate SSH Key Pair
+  community.crypto.openssh_keypair:
+    path: "{{ security_ssh_directory }}/{{ security_ssh_key_name }}"
+    type: "{{ security_ssh_algorithm }}"
+    comment: "{{ configuration.user.email | default('') }}"
+  register:
+    security_ssh_key_filename: _task.result.filename
+    security_ssh_key_fingerprint: _task.result.fingerprint
+    security_ssh_public_key: _task.result.public_key
