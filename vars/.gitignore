@@ -1,2 +1,4 @@
+configuration.yml
+configuration-*.yml
 overrides.yml
 overrides-*.yml

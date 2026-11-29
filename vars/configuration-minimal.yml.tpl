@@ -1,16 +1,27 @@
 ---
 # Personal workspace setup automation.
-# @file The personal profile installation variables.
+# @file The minimal profile configuration variables.
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
+
+user:
+  name: "Your Name"
+  email: "you@example.com"
 
 essentials:
   install: true
 
+packages:
+  install: true
+  additional: []
+
+security:
+  generate:
+    ssh: true
+    gpg: true
+
 git:
   install: true
-  user_name: "Your Name"
-  user_email: "you@example.com"
 
 terminal:
   fzf: true
@@ -23,19 +34,3 @@ dotfiles:
   directory: "{{ ansible_user_home }}/.dotfiles"
   installation_command: script/setup.sh
   run_as_root: false
-
-extra_packages: []
-
-drivers:
-  - displaylink
-  - nvidia
-
-softwares:
-  - docker
-  - google-chrome
-  - postman
-  - spotify
-  - vscode
-
-modules:
-  - cuda

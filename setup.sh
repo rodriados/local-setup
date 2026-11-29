@@ -40,25 +40,25 @@ if [ -z "$PROFILE" ] && [ -t 0 ]; then
 fi
 
 PROFILE="${PROFILE:-minimal}"
-PROFILE_OVERRIDES_TEMPLATE="vars/overrides-$PROFILE.yml.tpl"
-PROFILE_OVERRIDES_FILE="overrides.yml"
+PROFILE_CONFIGURATION_TEMPLATE="vars/configuration-$PROFILE.yml.tpl"
+PROFILE_CONFIGURATION_FILE="configuration.yml"
 
-if [ ! -f "$PROFILE_OVERRIDES_TEMPLATE" ]; then
+if [ ! -f "$PROFILE_CONFIGURATION_TEMPLATE" ]; then
   fatal "Unknown profile: $PROFILE"
 fi
 
-if [ -n "${OVERRIDE+x}" ] || [ ! -f "$PROFILE_OVERRIDES_FILE" ]; then
-  # Copy the override variables file according to selected profile.
+if [ -n "${CONFIGURATION+x}" ] || [ ! -f "$PROFILE_CONFIGURATION_FILE" ]; then
+  # Copy the configuration variables file according to selected profile.
   # This file contains some variables that may be overridden according to the profile
   # that the user wants to install. This is also a file that can be edited to tweak,
   # enable or disable specific modules, programs or routines during setup.
-  cp "$PROFILE_OVERRIDES_TEMPLATE" "$PROFILE_OVERRIDES_FILE"
+  cp "$PROFILE_CONFIGURATION_TEMPLATE" "$PROFILE_CONFIGURATION_FILE"
 
   if [ -t 0 ]; then
-    # Open the variable override file in editor.
+    # Open the variable configuration file in editor.
     # Allow the user to have a chance to edit and configure the setup before starting
     # the installation of anything that might change the system.
-    ${VISUAL:-${EDITOR:-vi}} "$PROFILE_OVERRIDES_FILE"
+    ${VISUAL:-${EDITOR:-vi}} "$PROFILE_CONFIGURATION_FILE"
 
   else
     # When installing on an environment where the user cannot directly edit the file,

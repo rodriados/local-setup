@@ -1,21 +1,8 @@
 ---
 # Personal workspace setup automation.
-# @file The global default installation variables.
+# @file The global installation defaults.
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
-default_packages:
-  - bash-completion
-  - coreutils
-  - curl
-  - findutils
-  - fzf
-  - gawk
-  - git
-  - grep
-  - jq
-  - nano
-  - openssl
-  - rsync
-  - ssh
-  - wget
+ansible_user_home: "{{ lookup('env', 'HOME') }}"
+ansible_pkg_requires_become: "{{ ansible_facts.pkg_mgr != 'homebrew' }}"

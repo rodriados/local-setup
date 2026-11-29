@@ -4,18 +4,19 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 - name: Workstation Setup
-  hosts: local
-
+  hosts: localhost
   vars_files:
     - defaults/main.yml
     - [overrides.yml, vars/overrides.yml]
-
   vars:
-    ansible_user_home: "{{ lookup('env', 'HOME') }}"
     active_profile: "{{ profile | default('minimal') }}"
-    profile_to_role:
-      minimal: "rodriados.minimal"
-      personal: "rodriados.personal"
+
+  pre_tasks:
+    - name: Load User Configuration
+      ansible.builtin.include_vars:
+        file: configuration.yml
+        name: configuration
+      tags: always
 
   tasks:
     - name: Include Global Tasks
@@ -23,13 +24,11 @@
         file: tasks/main.yml
       tags: always
 
-    - name: Validate Selected Profile
-      ansible.builtin.assert:
-        that: active_profile in profile_to_role
-        msg: "Profile '{{ active_profile }}' is unknown"
-        quiet: true
-
-    - name: Include Installation Profile Role
+    - name: Include Selected Profile Role
       ansible.builtin.include_role:
         name: "{{ profile_to_role[active_profile] }}"
+      vars:
+        profile_to_role:
+          minimal:  rodriados.minimal
+          personal: rodriados.personal
       tags: always
