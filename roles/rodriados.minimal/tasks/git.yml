@@ -4,32 +4,49 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
-- name: Install Git
-  ignore_errors: true
+- name: Install GIT
+  ansible.builtin.package:
+    name: git
+    state: present
+  become: "{{ ansible_pkg_requires_become }}"
+
+- name: Configure GIT Settings
   block:
-    - name: Assert Git User Name
-      ansible.builtin.assert:
-        that:
-          - git.user_name | length > 0
-        msg: "Must define git user name"
-        quiet: true
-
-    - name: Assert Git Email
-      ansible.builtin.assert:
-        that:
-          - git.user_email | length > 0
-          - git.user_email is match("^.*\@.*")
-        msg: "Must define git user email"
-        quiet: true
-
-    - name: Configure Git User Name
+    - name: Set GIT User Name
       community.general.git_config:
         name: user.name
-        scope: global
-        value: "{{ git.user_name }}"
+        value: "{{ configuration.user.name }}"
+        file: "{{ git_user_config_filename }}"
+        scope: file
 
-    - name: Configure Git User Email
+    - name: Set GIT User Email
       community.general.git_config:
         name: user.email
-        scope: global
-        value: "{{ git.user_email }}"
+        value: "{{ configuration.user.email }}"
+        file: "{{ git_user_config_filename }}"
+        scope: file
+
+    - name: Set GIT User Signing Key
+      community.general.git_config:
+        name: "{{ item.name }}"
+        value: "{{ item.value }}"
+        file: "{{ git_user_config_filename }}"
+        scope: file
+      loop:
+        - { name: "user.signingkey", value: "{{ security_gpg_secret_key_ids | first }}" }
+        - { name: "commit.gpgsign",  value: "true" }
+        - { name: "tag.gpgsign",     value: "true" }
+      loop_control:
+        label: "{{ item.name }}"
+      when: security_gpg_secret_key_ids | default([]) | length > 0
+
+    - name: Set GIT Additional Configuration
+      community.general.git_config:
+        name: "{{ item.name }}"
+        value: "{{ item.value }}"
+        file: "{{ git_user_config_filename }}"
+        scope: file
+      loop: "{{ configuration.git.config | default([]) }}"
+
+  vars:
+    git_user_config_filename: "{{ query('dotfile', '.gitconfig') | first }}"

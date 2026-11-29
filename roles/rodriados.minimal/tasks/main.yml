@@ -4,6 +4,15 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
+- name: Check User Personal Information
+  ansible.builtin.assert:
+    that:
+      - configuration.user.name  | length > 0
+      - configuration.user.email | length > 0
+      - configuration.user.email is match("^.*\@.*")
+    msg: "User personal information is invalid"
+    quiet: true
+
 - name: Import Development Essentials Tasks
   ansible.builtin.import_tasks:
     file: essentials.yml
@@ -28,8 +37,8 @@
     configuration.security.install.gpg | default(false)
   tags: [security, ssh, gpg]
 
-- name: Install and Configure Git
-  ansible.builtin.include_tasks:
+- name: Import GIT Configuration Tasks
+  ansible.builtin.import_tasks:
     file: git.yml
   when: configuration.git.install | default(false)
   tags: git

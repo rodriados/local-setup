@@ -20,7 +20,6 @@ security:
   install:
     ssh: true
     gpg: true
-# gpg_import_private_key:
 
 git:
   install: true

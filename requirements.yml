@@ -6,5 +6,6 @@ roles:
   - name: geerlingguy.docker
 
 collections:
+  - name: community.general
   - name: geerlingguy.mac
   - name: odem.desktop
