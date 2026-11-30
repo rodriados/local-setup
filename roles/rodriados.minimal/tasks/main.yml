@@ -30,10 +30,10 @@
   tags: packages
 
 - name: Import Security Tasks
-  ansible.builtin.include_tasks:
+  ansible.builtin.import_tasks:
     file: security.yml
   when: configuration.security.install | reduce2bool
-  tags: always
+  tags: security
 
 - name: Import GIT Configuration Tasks
   ansible.builtin.import_tasks:

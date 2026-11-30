@@ -8,10 +8,10 @@
   ansible.builtin.import_tasks:
     file: security/ssh.yml
   when: configuration.security.install.ssh | default(false)
-  tags: [security, ssh]
+  tags: ssh
 
 - name: Import GPG Tasks
   ansible.builtin.import_tasks:
     file: security/gpg.yml
   when: configuration.security.install.gpg | default(false)
-  tags: [security, gpg]
+  tags: gpg
