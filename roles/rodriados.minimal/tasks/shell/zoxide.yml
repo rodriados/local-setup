@@ -19,4 +19,4 @@
     shell_zoxide_hook: "{{ shell_zoxide_hook_options[shell_configuration_target] }}"
     shell_zoxide_hook_options:
       bash: { file: .bash_profile, line: 'eval "$(zoxide init bash --cmd cd)"' }
-      zsh:  { file: .zprofile,     line: 'eval "$(zoxide init zsh --cmd cd)"' }
+      zsh: { file: .zprofile, line: 'eval "$(zoxide init zsh --cmd cd)"' }

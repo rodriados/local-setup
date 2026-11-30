@@ -34,8 +34,8 @@
         scope: file
       loop:
         - { name: "user.signingkey", value: "{{ security_gpg_secret_key_ids | first }}" }
-        - { name: "commit.gpgsign",  value: "true" }
-        - { name: "tag.gpgsign",     value: "true" }
+        - { name: "commit.gpgsign", value: "true" }
+        - { name: "tag.gpgsign", value: "true" }
       loop_control:
         label: "{{ item.name }}"
       when: security_gpg_secret_key_ids | default([]) | length > 0

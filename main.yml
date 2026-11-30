@@ -29,6 +29,6 @@
         name: "{{ profile_to_role[active_profile] }}"
       vars:
         profile_to_role:
-          minimal:  rodriados.minimal
+          minimal: rodriados.minimal
           personal: rodriados.personal
       tags: always
