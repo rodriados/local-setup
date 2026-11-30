@@ -32,10 +32,8 @@
 - name: Import Security Tasks
   ansible.builtin.include_tasks:
     file: security.yml
-  when: >
-    configuration.security.install.ssh | default(false) or
-    configuration.security.install.gpg | default(false)
-  tags: [security, ssh, gpg]
+  when: configuration.security.install | reduce2bool
+  tags: always
 
 - name: Import GIT Configuration Tasks
   ansible.builtin.import_tasks:
@@ -43,10 +41,11 @@
   when: configuration.git.install | default(false)
   tags: git
 
-- name: Install Terminal Tools
+- name: Import Terminal Configuration Tasks
   ansible.builtin.include_tasks:
     file: terminal.yml
-  tags: terminal
+  when: configuration.terminal.install | reduce2bool
+  tags: always
 
 - name: Import Dotfiles Tasks
   ansible.builtin.include_tasks:
