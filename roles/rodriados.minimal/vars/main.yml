@@ -1,0 +1,8 @@
+---
+# Personal workspace setup automation.
+# @file The minimal profile installation variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+shell_zoxide_install_url: >-
+  https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh

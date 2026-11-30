@@ -1,0 +1,23 @@
+---
+# Personal workspace setup automation.
+# @file The fzf installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install FZF
+  ansible.builtin.package:
+    name: fzf
+    state: present
+  become: "{{ ansible_pkg_requires_become }}"
+
+- name: Hook FZF into Shell Terminal
+  ansible.builtin.lineinfile:
+    line: "{{ shell_fzf_hook.line }}"
+    path: "{{ query('dotfile', shell_fzf_hook.file) | first }}"
+    state: present
+    create: true
+  vars:
+    shell_fzf_hook: "{{ shell_fzf_hook_options[shell_configuration_target] }}"
+    shell_fzf_hook_options:
+      bash: { file: .bash_profile, line: 'eval "$(fzf --bash)"' }
+      zsh:  { file: .zprofile,     line: 'source <(fzf --zsh)'  }

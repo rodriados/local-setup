@@ -1,0 +1,22 @@
+---
+# Personal workspace setup automation.
+# @file The minimal profile shell tools installation tasks.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install and Configure Shell Tools
+  block:
+    - name: Import FZF Tasks
+      ansible.builtin.import_tasks:
+        file: shell/fzf.yml
+      when: configuration.shell.install.fzf | default(false)
+      tags: fzf
+
+    - name: Import Zoxide Tasks
+      ansible.builtin.import_tasks:
+        file: shell/zoxide.yml
+      when: configuration.shell.install.zoxide | default(false)
+      tags: zoxide
+  vars:
+    shell_configuration_target: >-
+      {{ configuration.shell.target | default(ansible_facts.user_shell) | basename }}

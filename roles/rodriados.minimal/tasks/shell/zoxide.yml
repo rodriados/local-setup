@@ -1,0 +1,22 @@
+---
+# Personal workspace setup automation.
+# @file The zoxide installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install Zoxide
+  ansible.builtin.shell:
+    cmd: curl -sSfL {{ shell_zoxide_install_url | quote }} | bash
+    creates: "{{ ansible_user_home }}/.local/bin/zoxide"
+
+- name: Hook Zoxide into Shell Terminal
+  ansible.builtin.lineinfile:
+    line: "{{ shell_zoxide_hook.line }}"
+    path: "{{ query('dotfile', shell_zoxide_hook.file) | first }}"
+    state: present
+    create: true
+  vars:
+    shell_zoxide_hook: "{{ shell_zoxide_hook_options[shell_configuration_target] }}"
+    shell_zoxide_hook_options:
+      bash: { file: .bash_profile, line: 'eval "$(zoxide init bash --cmd cd)"' }
+      zsh:  { file: .zprofile,     line: 'eval "$(zoxide init zsh --cmd cd)"' }

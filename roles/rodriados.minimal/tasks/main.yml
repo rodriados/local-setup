@@ -35,17 +35,17 @@
   when: configuration.security.install | reduce2bool
   tags: security
 
-- name: Import GIT Configuration Tasks
+- name: Import GIT Tasks
   ansible.builtin.import_tasks:
     file: git.yml
   when: configuration.git.install | default(false)
   tags: git
 
-- name: Import Terminal Configuration Tasks
-  ansible.builtin.include_tasks:
-    file: terminal.yml
-  when: configuration.terminal.install | reduce2bool
-  tags: always
+- name: Import Shell Tasks
+  ansible.builtin.import_tasks:
+    file: shell.yml
+  when: configuration.shell.install | reduce2bool
+  tags: shell
 
 - name: Import Dotfiles Tasks
   ansible.builtin.include_tasks:
