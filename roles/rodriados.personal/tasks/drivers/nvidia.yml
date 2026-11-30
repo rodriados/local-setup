@@ -5,9 +5,8 @@
 # @copyright 2026-present Rodrigo Siqueira
 
 - name: Install NVIDIA Drivers
-  tags: nvidia
   block:
-    - name: Unload Nouveau Driver
+    - name: Unload NVIDIA Nouveau Driver
       community.general.modprobe:
         name: nouveau
         state: absent
@@ -15,15 +14,16 @@
 
     - name: Install NVIDIA Drivers
       ansible.builtin.package:
-        name: "{{ nvidia_driver_package }}"
+        name: "{{ drivers_nvidia_package }}"
         state: present
+      become: "{{ ansible_pkg_requires_become }}"
 
-    - name: Prevent NVIDIA Drivers from being Updated
+    - name: Prevent NVIDIA Drivers from Updates
       ansible.builtin.dpkg_selections:
-        name: "{{ nvidia_driver_package }}"
+        name: "{{ drivers_nvidia_package }}"
         selection: hold
       when: ansible_facts.os_family == "Debian"
       become: true
-
   vars:
-    nvidia_driver_package: "nvidia-driver-{{ nvidia.driver_version | default(580) }}"
+    drivers_nvidia_package: >-
+      nvidia-driver-{{ drivers_nvidia_version | default(580) }}

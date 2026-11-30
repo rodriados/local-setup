@@ -9,29 +9,31 @@
     - ansible_facts.system == "Linux"
     - ansible_facts.distribution == "Ubuntu"
   ignore_errors: true
-  tags: displaylink
   block:
-    - name: Gather Ubuntu Package Facts
-      ansible.builtin.package_facts:
-        manager: apt
+    - name: Check if DisplayLink is Already Installed
+      ansible.builtin.command:
+        cmd: modinfo evdi
+      register:
+        drivers_displaylink_already_installed: _task.result.rc == 0
+      changed_when: false
+      failed_when: false
 
-    - name: Install DisplayLink Drivers when not Yet Installed
-      when: "'displaylink-driver' not in ansible_facts.packages"
+    - name: Install DisplayLink Drivers if not Already Installed
+      when: not drivers_displaylink_already_installed
       become: true
       block:
         - name: Install DisplayLink Dependencies
           ansible.builtin.package:
-            name: "{{ displaylink_dependencies }}"
+            name: "{{ drivers_displaylink_dependencies }}"
             state: present
             update_cache: true
-          when: "{{ displaylink_dependencies | default([]) | length > 0 }}"
 
         - name: Install DisplayLink APT Repository Package
           ansible.builtin.apt:
-            deb: "{{ displaylink_apt_repository_url }}"
+            deb: "{{ drivers_displaylink_apt_repository_url }}"
             state: present
 
-        - name: Install DisplayLink Drivers
+        - name: Install DisplayLink Drivers via APT
           ansible.builtin.apt:
             name: displaylink-driver
             state: present

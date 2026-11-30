@@ -1,0 +1,17 @@
+---
+# Personal workspace setup automation.
+# @file The personal profile drivers installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install NVIDIA Drivers
+  ansible.builtin.import_tasks:
+    file: drivers/nvidia.yml
+  when: configuration.drivers.install.nvidia | default(false)
+  tags: nvidia
+
+- name: Install DisplayLink Drivers
+  ansible.builtin.import_tasks:
+    file: drivers/displaylink.yml
+  when: configuration.drivers.install.displaylink | default(false)
+  tags: displaylink

@@ -5,16 +5,10 @@
 # @copyright 2026-present Rodrigo Siqueira
 
 - name: Install Drivers
-  ansible.builtin.include_tasks:
-    file: "driver/{{ item }}.yml"
-    apply:
-      tags: "{{ item }}"
-  loop:
-    - nvidia
-  when:
-    - drivers is defined
-    - item in drivers
-  tags: always
+  ansible.builtin.import_tasks:
+    file: drivers.yml
+  when: configuration.drivers.install | reduce2bool
+  tags: drivers
 
 - name: Install Softwares
   ansible.builtin.include_tasks:

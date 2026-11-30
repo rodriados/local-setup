@@ -38,8 +38,9 @@ dotfiles:
   run_as_root: false
 
 drivers:
-  - displaylink
-  - nvidia
+  install:
+    nvidia: true
+    displaylink: true
 
 softwares:
   - docker

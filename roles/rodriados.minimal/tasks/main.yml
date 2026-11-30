@@ -12,6 +12,7 @@
       - configuration.user.email is match("^.*\@.*")
     msg: "User personal information is invalid"
     quiet: true
+  tags: always
 
 - name: Import Development Essentials Tasks
   ansible.builtin.import_tasks:
