@@ -6,8 +6,8 @@
 
 - name: Run Dotfiles Installation Command
   ansible.builtin.command:
-    cmd: "{{ dotfiles.installation_command | quote }}"
-    chdir: "{{ dotfiles.directory }}"
-  become: "{{ dotfiles.run_as_root | default(false) | bool }}"
-  when: dotfiles.installation_command | default('') | length > 0
+    cmd: "{{ configuration.dotfiles.installation_command | quote }}"
+    chdir: "{{ configuration.dotfiles.directory }}"
+  become: "{{ configuration.dotfiles.run_as_root | default(false) | bool }}"
+  when: configuration.dotfiles.installation_command | default('') | length > 0
   listen: "dotfiles successfully installed"

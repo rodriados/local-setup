@@ -24,9 +24,10 @@ security:
 git:
   install: true
 
-terminal:
-  fzf: true
-  zoxide: true
+shell:
+  install:
+    fzf: true
+    zoxide: true
 
 dotfiles:
   install: true

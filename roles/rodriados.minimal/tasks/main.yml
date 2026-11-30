@@ -48,7 +48,7 @@
   tags: shell
 
 - name: Import Dotfiles Tasks
-  ansible.builtin.include_tasks:
+  ansible.builtin.import_tasks:
     file: dotfiles.yml
-  when: dotfiles.install | default(false)
+  when: configuration.dotfiles.install | default(false)
   tags: dotfiles

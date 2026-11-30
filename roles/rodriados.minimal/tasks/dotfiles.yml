@@ -4,44 +4,38 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
-- name: Install Dotfiles
-  ignore_errors: true
-  block:
-    - name: Assert Dotfiles Installation Type
-      ansible.builtin.assert:
-        that:
-          - dotfiles.type | length > 0
-          - dotfiles.type in supported_types
-        msg: "Must define dotfiles repository"
-        quiet: true
-      vars:
-        supported_types:
-          - repository
-          - archive
+- name: Assert Dotfiles Installation Type
+  ansible.builtin.assert:
+    that:
+      - configuration.dotfiles.type | length > 0
+      - configuration.dotfiles.type in dotfiles_supported_types
+    msg: "Must define dotfiles installation type"
+    quiet: true
+  vars:
+    dotfiles_supported_types: [repository, archive]
 
-    - name: Assert Dotfiles Source
-      ansible.builtin.assert:
-        that:
-          - dotfiles.src | length > 0
-        msg: "Must define dotfiles source"
-        quiet: true
+- name: Assert Dotfiles Installation Source
+  ansible.builtin.assert:
+    that: configuration.dotfiles.src | length > 0
+    msg: "Must define dotfiles source"
+    quiet: true
 
-    - name: Install Dotfiles Repository
-      when: dotfiles.type == "repository"
-      ansible.builtin.git:
-        repo: "{{ dotfiles.src }}"
-        dest: "{{ dotfiles.directory }}"
-        accept_newhostkey: true
-        clone: true
-        update: true
-      environment:
-        GIT_TERMINAL_PROMPT: "0"
-      notify: "dotfiles successfully installed"
+- name: Install Dotfiles from Repository
+  ansible.builtin.git:
+    repo: "{{ configuration.dotfiles.src }}"
+    dest: "{{ configuration.dotfiles.directory }}"
+    accept_newhostkey: true
+    clone: true
+    update: true
+  environment:
+    GIT_TERMINAL_PROMPT: "0"
+  when: configuration.dotfiles.type == "repository"
+  notify: "dotfiles successfully installed"
 
-    - name: Install Dotfiles Archive
-      when: dotfiles.type == "archive"
-      ansible.builtin.unarchive:
-        src: "{{ dotfiles.src }}"
-        dest: "{{ dotfiles.directory }}"
-        remote_src: true
-      notify: "dotfiles successfully installed"
+- name: Install Dotfiles from Archive
+  ansible.builtin.unarchive:
+    src: "{{ configuration.dotfiles.src }}"
+    dest: "{{ configuration.dotfiles.directory }}"
+    remote_src: true
+  when: configuration.dotfiles.type == "archive"
+  notify: "dotfiles successfully installed"
