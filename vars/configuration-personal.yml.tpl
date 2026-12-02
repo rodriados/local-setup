@@ -15,6 +15,9 @@ packages:
   install: true
   additional:
     - direnv
+    - solaar
+    - playerctl
+    - python-is-python3
 
 security:
   install:
@@ -32,7 +35,7 @@ shell:
 dotfiles:
   install: true
   type: repository  # repository or archive
-  src: "https://github.com/you/dotfiles.git"
+  src: "git@github.com:you/dotfiles.git"
   directory: "{{ ansible_user_home }}/.dotfiles"
   installation_command: script/setup.sh
   run_as_root: false
@@ -42,12 +45,15 @@ drivers:
     nvidia: true
     displaylink: true
 
-softwares:
-  - docker
-  - google-chrome
-  - postman
-  - spotify
-  - vscode
+apps:
+  install:
+    docker: true
+    distrobox: true
+    googlechrome: true
+    postman: true
+    spotify: true
+    vscode: true
 
-modules:
-  - cuda
+toolboxes:
+  install:
+    - cuda

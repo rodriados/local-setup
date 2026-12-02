@@ -10,24 +10,14 @@
   when: configuration.drivers.install | reduce2bool
   tags: drivers
 
-- name: Install Softwares
-  ansible.builtin.include_tasks:
-    file: "software/{{ item }}.yml"
-    apply:
-      tags: "{{ item }}"
-  loop:
-    - displaylink
-    - docker
-    - google-chrome
-    - postman
-    - spotify
-    - vscode
-  when:
-    - softwares is defined
-    - item in softwares
-  tags: always
+- name: Install Apps
+  ansible.builtin.import_tasks:
+    file: apps.yml
+  when: configuration.apps.install | reduce2bool
+  tags: apps
 
-- name: Install Modules
-  ansible.builtin.include_tasks:
-    file: "modules.yml"
-  tags: modules
+# - name: Install Toolboxes
+#   ansible.builtin.import_tasks:
+#     file: toolboxes.yml
+#   when: configuration.toolboxes.install | default([]) | length > 0
+#   tags: toolboxes

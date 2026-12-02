@@ -1,0 +1,49 @@
+---
+# Personal workspace setup automation.
+# @file The personal profile apps installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Import Docker Installation Role
+  ansible.builtin.import_role:
+    name: geerlingguy.docker
+  when:
+    - configuration.apps.install.docker | default(false)
+    - ansible_facts.system == "Linux"
+  become: true
+  tags: [docker, development]
+
+- name: Import Distrobox Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/distrobox
+    allow_duplicates: false
+  when: configuration.apps.install.distrobox | default(false)
+  tags: [distrobox, toolboxes]
+
+- name: Import Google Chrome Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/google-chrome
+  when: configuration.apps.install.googlechrome | default(false)
+  tags: [google-chrome, browsers]
+
+- name: Import Postman Installation Role
+  ansible.builtin.import_role:
+    name: gantsign.postman
+  when: configuration.apps.install.postman | default(false)
+  tags: [postman, development]
+
+- name: Import Spotify Installation Role
+  ansible.builtin.import_role:
+    name: odem.desktop.spotify
+  when: configuration.apps.install.spotify | default(false)
+  tags: [spotify, music]
+
+- name: Import Visual Studio Code Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/vscode
+  vars:
+    vscode_extensions: "{{ apps_vscode_extensions | default([], true) }}"
+    vscode_settings: "{{ apps_vscode_settings | default({}, true) }}"
+    vscode_keybindings: "{{ apps_vscode_keybindings | default([], true) }}"
+  when: configuration.apps.install.vscode | default(false)
+  tags: [vscode, development]
