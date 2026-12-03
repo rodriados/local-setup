@@ -21,12 +21,12 @@
 
 - name: Create Distrobox User Configuration Folders
   ansible.builtin.file:
-    path: "{{ item | dirname }}"
+    path: "{{ item }}"
     state: directory
     mode: '0755'
   loop:
-    - "{{ distrobox_user_config_file }}"
-    - "{{ distrobox_user_init_hook }}"
+    - "{{ distrobox_user_config_file | dirname }}"
+    - "{{ distrobox_user_init_hook | dirname }}"
 
 - name: Copy Distrobox User Init Hook Script
   ansible.builtin.copy:
@@ -40,5 +40,5 @@
     dest: "{{ distrobox_user_config_file }}"
     mode: '0644'
   vars:
-    distrobox_container_image_default: >
+    distrobox_container_image_default: >-
       {{ distrobox_default_image | default('ubuntu:latest') }}

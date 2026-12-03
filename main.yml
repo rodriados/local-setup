@@ -20,15 +20,14 @@
 
   tasks:
     - name: Include Global Tasks
-      ansible.builtin.include_tasks:
+      ansible.builtin.import_tasks:
         file: tasks/main.yml
       tags: always
 
     - name: Include Selected Profile Role
-      ansible.builtin.include_role:
+      ansible.builtin.import_role:
         name: "{{ profile_to_role[active_profile] }}"
       vars:
         profile_to_role:
           minimal: rodriados.minimal
           personal: rodriados.personal
-      tags: always

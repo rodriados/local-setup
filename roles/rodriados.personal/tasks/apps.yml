@@ -17,7 +17,9 @@
   ansible.builtin.import_role:
     name: rodriados.software/distrobox
     allow_duplicates: false
-  when: configuration.apps.install.distrobox | default(false)
+  when: >
+    configuration.apps.install.distrobox | default(false) or
+    configuration.toolboxes.install | default([]) | length > 0
   tags: [distrobox, toolboxes]
 
 - name: Import Google Chrome Installation Role

@@ -16,8 +16,10 @@
   when: configuration.apps.install | reduce2bool
   tags: apps
 
-# - name: Install Toolboxes
-#   ansible.builtin.import_tasks:
-#     file: toolboxes.yml
-#   when: configuration.toolboxes.install | default([]) | length > 0
-#   tags: toolboxes
+- name: Install Toolboxes
+  ansible.builtin.include_role:
+    name: rodriados.toolbox
+  vars:
+    toolbox_installation_target: "{{ item }}"
+  loop: "{{ configuration.toolboxes.install | default([]) }}"
+  tags: toolboxes
