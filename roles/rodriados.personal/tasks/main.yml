@@ -18,8 +18,14 @@
 
 - name: Install Toolboxes
   ansible.builtin.include_role:
-    name: rodriados.toolbox
+    name: rodriados.internal/toolbox
+    apply:
+      tags: toolboxes
   vars:
-    toolbox_installation_target: "{{ item }}"
+    toolbox_installation:
+      name: "{{ toolbox.name | default(toolbox, true) }}"
+      file: "{{ toolbox.file | default('', true) }}"
   loop: "{{ configuration.toolboxes.install | default([]) }}"
+  loop_control:
+    loop_var: toolbox
   tags: toolboxes
