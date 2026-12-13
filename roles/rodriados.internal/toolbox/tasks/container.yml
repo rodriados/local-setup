@@ -1,0 +1,38 @@
+---
+# Personal workspace setup automation.
+# @file The personal profile toolboxes configuration tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Gather Container Facts
+  ansible.builtin.setup:
+    gather_subset:
+      - '!all'
+      - '!min'
+      - distribution
+  delegate_facts: true
+
+- name: Run Toolbox Container Bootstrap Script
+  ansible.builtin.script:
+    cmd: "{{ item }}"
+  with_first_found:
+    - files:
+        - "bootstrap/{{ hostvars[toolbox_installation_name].ansible_facts.distribution | lower }}.sh"
+        - "bootstrap/{{ hostvars[toolbox_installation_name].ansible_facts.os_family | lower }}.sh"
+        - "bootstrap/{{ hostvars[toolbox_installation_name].ansible_facts.system | lower }}.sh"
+      skip: true
+  when: not (toolbox_config_file_contents.skip_bootstrap | default(false, true))
+
+- name: Run Toolbox Container Custom Installation Script
+  ansible.builtin.script:
+    cmd: "{{ toolbox_resolved_installation_script }}"
+  vars:
+    toolbox_installation_script_candidates:
+      - "{{ toolbox_config_file_contents.installation_script }}"
+      - "bootstrap/{{ toolbox_config_file_contents.installation_script }}"
+    toolbox_resolved_installation_script: >-
+      {{ lookup('first_found', files=toolbox_installation_script_candidates) }}
+  when:
+    - toolbox_config_file_contents.installation_script is defined
+    - toolbox_config_file_contents.installation_script is not none
+    - toolbox_config_file_contents.installation_script | string | trim | length > 0

@@ -1,0 +1,14 @@
+---
+# Personal workspace setup automation.
+# @file The toolbox configuration role variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+toolbox_installation_name: "{{ toolbox_installation.name }}"
+toolbox_installation_filename: >-
+  {{ toolbox_installation.file | default(toolbox_installation_name ~ '.yml', true) }}
+toolbox_installation_file: >-
+  {{ lookup('first_found', files=[
+      toolbox_installation_filename,
+      'toolbox/' ~ toolbox_installation_filename
+    ]) }}
