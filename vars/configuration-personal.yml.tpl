@@ -14,6 +14,7 @@ essentials:
 packages:
   install: true
   additional:
+    - gh
     - direnv
     - solaar
     - playerctl
@@ -47,6 +48,7 @@ drivers:
 
 apps:
   install:
+    antigravity: true
     docker: true
     distrobox: true
     googlechrome: true

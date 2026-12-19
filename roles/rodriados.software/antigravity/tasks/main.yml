@@ -1,0 +1,11 @@
+---
+# Personal workspace setup automation.
+# @file The Antigravity installation role tasks.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install Antigravity CLI
+  ansible.builtin.shell:
+    cmd: curl -fsSL {{ antigravity_cli_install_url | quote }} | bash
+    creates: "{{ ansible_user_home }}/.local/bin/agy"
+  become: false

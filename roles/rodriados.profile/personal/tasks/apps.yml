@@ -4,6 +4,12 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
+- name: Import Antigravity Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/antigravity
+  when: configuration.apps.install.antigravity | default(false)
+  tags: [antigravity, development]
+
 - name: Import Docker Installation Role
   ansible.builtin.import_role:
     name: geerlingguy.docker

@@ -1,0 +1,7 @@
+---
+# Personal workspace setup automation.
+# @file Antigravity installation role variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+antigravity_cli_install_url: "https://antigravity.google/cli/install.sh"
