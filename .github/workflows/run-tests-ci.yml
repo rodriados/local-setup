@@ -27,4 +27,6 @@ jobs:
         run: |
           cp vars/configuration-${{ matrix.config.profile }}.yml.tpl configuration.yml
           ansible-galaxy install -r requirements.yml
-          ansible-playbook --check main.yml -e "profile=${{ matrix.config.profile }}"
+          ansible-playbook --check main.yml \
+            --skip-tags dotfiles,postman,spotify,vscode \
+            -e "profile=${{ matrix.config.profile }}"

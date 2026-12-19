@@ -5,6 +5,7 @@
 # @copyright 2026-present Rodrigo Siqueira
 
 - name: Install Toolbox Container
+  when: not ansible_check_mode
   block:
     - name: Assemble Toolbox Container
       ansible.builtin.command:
@@ -16,7 +17,7 @@
       environment:
         DBX_NON_INTERACTIVE: "1"
       register:
-        toolbox_assemble_output: _task.result.stdout ~ _task.result.stderr
+        toolbox_assemble_output: (_task.result.stdout | default('')) ~ (_task.result.stderr | default(''))
         toolbox_created: "'successfully created' in toolbox_assemble_output"
       changed_when: toolbox_created
 

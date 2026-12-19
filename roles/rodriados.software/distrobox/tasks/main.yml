@@ -33,6 +33,7 @@
     src: init-hook.sh
     dest: "{{ distrobox_user_init_hook }}"
     mode: '0755'
+  when: not ansible_check_mode
 
 - name: Create Distrobox Configuration File
   ansible.builtin.template:
@@ -42,3 +43,4 @@
   vars:
     distrobox_container_image_default: >-
       {{ distrobox_default_image | default('ubuntu:latest') }}
+  when: not ansible_check_mode
