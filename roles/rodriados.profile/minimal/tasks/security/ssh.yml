@@ -9,6 +9,7 @@
     name: ssh
     state: present
   become: "{{ ansible_pkg_requires_become }}"
+  when: ansible_facts.system == "Linux"
 
 - name: Set SSH Variables
   ansible.builtin.set_fact:
@@ -28,6 +29,7 @@
     type: "{{ security_ssh_algorithm }}"
     comment: "{{ configuration.user.email | default('') }}"
   register:
-    security_ssh_key_filename: _task.result.filename
-    security_ssh_key_fingerprint: _task.result.fingerprint
-    security_ssh_public_key: _task.result.public_key
+    security_ssh_key_filename: _task.result.filename | default('')
+    security_ssh_key_fingerprint: _task.result.fingerprint | default('')
+    security_ssh_public_key: _task.result.public_key | default('')
+  when: not ansible_check_mode

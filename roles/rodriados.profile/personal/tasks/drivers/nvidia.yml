@@ -22,7 +22,9 @@
       ansible.builtin.dpkg_selections:
         name: "{{ drivers_nvidia_package }}"
         selection: hold
-      when: ansible_facts.os_family == "Debian"
+      when:
+        - ansible_facts.os_family == "Debian"
+        - not ansible_check_mode
       become: true
   vars:
     drivers_nvidia_package: >-

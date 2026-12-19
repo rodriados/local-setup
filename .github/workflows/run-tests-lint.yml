@@ -25,4 +25,6 @@ jobs:
           ansible-lint
 
       - name: Check playbook syntax
-        run: ansible-playbook main.yml --syntax-check
+        run: |
+          ansible-galaxy install -r requirements.yml
+          ansible-playbook main.yml --syntax-check
