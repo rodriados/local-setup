@@ -19,6 +19,7 @@ packages:
     - solaar
     - playerctl
     - python-is-python3
+    - fonts-firacode
 
 security:
   install:

@@ -7,6 +7,7 @@
 drivers_nvidia_version: 580
 
 apps_vscode_extensions:
+  - github.vscode-github-actions
   - google.google-antigravity
   - ms-azuretools.vscode-containers
   - ms-azuretools.vscode-docker
@@ -19,16 +20,27 @@ apps_vscode_extensions:
   - ms-vscode.cpptools
   - ms-vscode.cpptools-extension-pack
   - ms-vscode.cpptools-themes
-  - eamodio.gitlens
   - editorconfig.editorconfig
   - redhat.vscode-yaml
 
 apps_vscode_settings:
   "editor.rulers": [80, 120]
+  "editor.fontFamily": "'Fira Code', monospace"
+  "editor.fontLigatures": "'calt', 'ss08'"
   "editor.renderWhitespace": "selection"
-  "editor.fontLigatures": true
+  "editor.tabSize": 2
+  "editor.insertSpaces": true
   "files.insertFinalNewline": true
   "files.trimFinalNewlines": true
   "files.trimTrailingWhitespace": true
+  "git.autoStash": true
+  "git.inputValidationLength": 50
+  "github.gitProtocol": "ssh"
+  "C_Cpp.default.cppStandard": "c++17"
+  "C_Cpp.default.cStandard": "c17"
+  "C_Cpp.default.intelliSenseMode": "linux-gcc-x64"
+  "[c][cpp][cuda-cpp]":
+    "editor.tabSize": 4
+  "workbench.tree.indent": 16
 
 apps_vscode_keybindings: []
