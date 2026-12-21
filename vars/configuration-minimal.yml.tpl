@@ -27,6 +27,7 @@ git:
 shell:
   install:
     fzf: true
+    nvm: true
     zoxide: true
 
 dotfiles:

@@ -32,6 +32,7 @@ git:
 shell:
   install:
     fzf: true
+    nvm: true
     zoxide: true
 
 dotfiles:
@@ -56,6 +57,11 @@ apps:
     postman: true
     spotify: true
     vscode: true
+
+node:
+  install: true
+  packages:
+    - "@fission-ai/openspec"
 
 toolboxes:
   install:
