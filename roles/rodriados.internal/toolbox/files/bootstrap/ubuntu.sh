@@ -16,7 +16,7 @@ UBUNTU_MAJOR="${VERSION_ID%%.*}"
 # Installs the baseline packages for the container.
 # @param $@ Additional packages to be installed.
 install-packages() {
-  local BASE_PACKAGES=(gawk git jq nano)
+  local BASE_PACKAGES=(gawk git jq nano unzip)
   sudo apt-get install -y "${BASE_PACKAGES[@]}" "$@"
 }
 

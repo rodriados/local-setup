@@ -60,3 +60,4 @@ apps:
 toolboxes:
   install:
     - cuda
+    - php

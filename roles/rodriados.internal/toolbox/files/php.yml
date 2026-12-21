@@ -1,0 +1,13 @@
+---
+name: php
+image: ubuntu:26.04
+additional_packages:
+  - php-cli
+  - php-curl
+  - php-mbstring
+  - php-xml
+  - php-xdebug
+  - composer
+exported_bins:
+  - /usr/bin/php
+  - /usr/bin/composer
