@@ -14,6 +14,10 @@
           paths: ["tasks/container/bootstrap"]
           skip: true
 
+    - name: Run Global Container Bootstrap Script
+      ansible.builtin.script:
+        cmd: bootstrap/_global.sh
+
     - name: Run Container System Bootstrap Script
       ansible.builtin.script:
         cmd: "{{ item }}"

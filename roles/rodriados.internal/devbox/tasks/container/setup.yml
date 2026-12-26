@@ -15,6 +15,14 @@
   register:
     devbox_facts: _task.result.ansible_facts
 
+- name: Ensure Container Volume Ownership
+  ansible.builtin.file:
+    path: "{{ ansible_user_home }}/.volume"
+    owner: "{{ hostvars['localhost'].ansible_facts.user_uid }}"
+    group: "{{ hostvars['localhost'].ansible_facts.user_gid }}"
+    state: directory
+  become: true
+
 - name: Include Container System Bootstrap Tasks
   ansible.builtin.import_tasks:
     file: container/system-bootstrap.yml

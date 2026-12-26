@@ -10,6 +10,7 @@
       - distrobox
       - flatpak
     state: present
+  become: "{{ ansible_pkg_requires_become }}"
 
 - name: Enable Docker Registry for Distrobox
   ansible.builtin.lineinfile:

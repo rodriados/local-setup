@@ -39,4 +39,5 @@
       delegate_to: "{{ devbox_installation_name }}"
       vars:
         ansible_connection: containers.podman.podman
+        ansible_user: "{{ hostvars['localhost'].ansible_facts.user_id }}"
   when: devbox_container_created
