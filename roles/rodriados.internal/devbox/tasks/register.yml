@@ -1,0 +1,29 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for registering devboxes for provisioning.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Create Devbox Configuration Folders
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - "{{ devbox_assembly_folder }}"
+
+- name: Register Devboxes for Provisioning
+  ansible.builtin.add_host:
+    name: "devbox-assembler/{{ devbox_installation.name }}"
+    groups: container_provisioning
+    devbox_installation: "{{ devbox_installation }}"
+    provisioning:
+      role: rodriados.internal/devbox
+      entry: provision
+      tags: ['devboxes', 'development']
+  vars:
+    devbox_installation:
+      name: "{{ item.name | default(item, true) }}"
+      file: "{{ item.file | default('', true) }}"
+  loop: "{{ devboxes_to_install }}"
+  changed_when: false

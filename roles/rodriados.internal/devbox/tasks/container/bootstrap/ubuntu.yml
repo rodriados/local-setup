@@ -1,0 +1,20 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for a Ubuntu-powered devbox container bootstrap.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install Baseline Packages for Ubuntu
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gawk
+      - git
+      - jq
+      - nano
+      - unzip
+      - fzf
+    state: present
+    update_cache: true
+  become: true

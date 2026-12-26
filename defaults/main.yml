@@ -5,4 +5,4 @@
 # @copyright 2026-present Rodrigo Siqueira
 
 ansible_user_home: "{{ lookup('env', 'HOME') }}"
-ansible_pkg_requires_become: "{{ ansible_facts.pkg_mgr != 'homebrew' }}"
+ansible_pkg_requires_become: "{{ hostvars['localhost'].ansible_facts.pkg_mgr != 'homebrew' }}"

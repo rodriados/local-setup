@@ -1,0 +1,30 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for a devbox container bootstrap.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Run Container System Bootstrap Routine
+  block:
+    - name: Run Container System Bootstrap Tasks
+      ansible.builtin.include_tasks:
+        file: "{{ item }}"
+      with_first_found:
+        - files: "{{ devbox_container_system_facts | map('regex_replace', '$', '.yml') | list }}"
+          paths: ["tasks/container/bootstrap"]
+          skip: true
+
+    - name: Run Container System Bootstrap Script
+      ansible.builtin.script:
+        cmd: "{{ item }}"
+      with_first_found:
+        - files: "{{ devbox_container_system_facts | map('regex_replace', '$', '.sh') | list }}"
+          paths: ["files/bootstrap"]
+          skip: true
+  vars:
+    devbox_container_system_facts:
+      - "{{ [ devbox_facts.ansible_distribution,
+              devbox_facts.ansible_distribution_major_version ] | join('-') | lower }}"
+      - "{{ devbox_facts.ansible_distribution | lower }}"
+      - "{{ devbox_facts.ansible_os_family | lower }}"
+      - "{{ devbox_facts.ansible_system | lower }}"

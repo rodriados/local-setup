@@ -1,6 +1,6 @@
-[{{ toolbox_config_file_contents.name }}]
+[{{ devbox_config_file_contents.name }}]
 start_now=true
-{% for key, value in toolbox_config_file_contents.items() %}
+{% for key, value in devbox_config_file_contents.items() %}
 {% if key != 'name' %}
 {% if value is not none and value != '' and value != [] %}
 {% if value is boolean %}
@@ -15,3 +15,4 @@ start_now=true
 {% endif %}
 {% endif %}
 {% endfor %}
+volume=devbox-{{ devbox_installation_name }}:{{ ansible_user_home }}/.volume:rw

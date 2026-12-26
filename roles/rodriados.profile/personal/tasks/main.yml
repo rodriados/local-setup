@@ -10,7 +10,7 @@
   when: configuration.drivers.install | reduce2bool
   tags: drivers
 
-- name: Install Apps
+- name: Install Applications
   ansible.builtin.import_tasks:
     file: apps.yml
   when: configuration.apps.install | reduce2bool
@@ -25,16 +25,8 @@
   when: configuration.node.install | default(false)
   tags: node
 
-- name: Install Toolboxes
-  ansible.builtin.include_role:
-    name: rodriados.internal/toolbox
-    apply:
-      tags: toolboxes
-  vars:
-    toolbox_installation:
-      name: "{{ toolbox.name | default(toolbox, true) }}"
-      file: "{{ toolbox.file | default('', true) }}"
-  loop: "{{ configuration.toolboxes.install | default([]) }}"
-  loop_control:
-    loop_var: toolbox
-  tags: toolboxes
+- name: Install Devboxes
+  ansible.builtin.import_tasks:
+    file: devboxes.yml
+  when: configuration.devboxes.install | default([]) | length > 0
+  tags: [devboxes, development]

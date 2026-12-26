@@ -1,6 +1,6 @@
 ---
 # Personal workspace setup automation.
-# @file The playbook to perform configurable system installation.
+# @file The playbooks to setup a workstation.
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 - name: Workstation Setup
@@ -10,24 +10,38 @@
     - [overrides.yml, vars/overrides.yml]
   vars:
     active_profile: "{{ profile | default('minimal') }}"
-
   pre_tasks:
     - name: Load User Configuration
       ansible.builtin.include_vars:
         file: configuration.yml
         name: configuration
       tags: always
-
   tasks:
-    - name: Include Global Tasks
+    - name: Import Global Tasks
       ansible.builtin.import_tasks:
         file: tasks/main.yml
       tags: always
 
-    - name: Include Selected Profile Role
+    - name: Import Selected Profile Role
       ansible.builtin.import_role:
         name: "{{ profile_to_role[active_profile] }}"
       vars:
         profile_to_role:
           minimal: rodriados.profile/minimal
           personal: rodriados.profile/personal
+
+- name: Provision Containers
+  hosts: container_provisioning
+  connection: local
+  gather_facts: false
+  vars_files:
+    - defaults/main.yml
+    - [overrides.yml, vars/overrides.yml]
+  tasks:
+    - name: Include Container Provisioning Role
+      ansible.builtin.include_role:
+        name: "{{ provisioning.role }}"
+        tasks_from: "{{ provisioning.entry | default(main) }}"
+        apply:
+          tags: "{{ provisioning.tags | default([]) }}"
+      tags: always

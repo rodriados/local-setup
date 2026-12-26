@@ -1,0 +1,7 @@
+---
+# Personal workspace setup automation.
+# @file The devbox configuration role defaults.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+devbox_assembly_folder: "{{ ansible_user_home }}/.config/devbox/assembly"
