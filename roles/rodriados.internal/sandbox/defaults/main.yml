@@ -1,0 +1,12 @@
+---
+# Personal workspace setup automation.
+# @file The sandbox configuration role defaults.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+sandbox_assembly_folder: "{{ ansible_user_home }}/.local/share/sandbox/assembly"
+
+sandbox_volume_shared_mountpoint: "/opt/sandbox/shared"
+sandbox_volume_shared_name: sandbox-shared
+sandbox_volume_private_mountpoint: "/opt/sandbox/private"
+sandbox_volume_private_name: "sandbox-{{ sandbox_installation_name }}"

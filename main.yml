@@ -37,6 +37,8 @@
   vars_files:
     - defaults/main.yml
     - [overrides.yml, vars/overrides.yml]
+  vars:
+    host_facts: "{{ hostvars['localhost'].ansible_facts }}"
   tasks:
     - name: Include Container Provisioning Role
       ansible.builtin.include_role:

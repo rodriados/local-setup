@@ -1,0 +1,34 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for setting up the sandboxes host.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Create Sandbox Assembly Folder
+  ansible.builtin.file:
+    path: "{{ sandbox_assembly_folder }}"
+    state: directory
+    mode: '0755'
+
+- name: Create Sandbox Shared Volume
+  containers.podman.podman_volume:
+    name: "{{ sandbox_volume_shared_name }}"
+    state: present
+  register:
+    sandbox_host_volume_shared_mountpoint: >-
+      _task.result.volume.Mountpoint | default('')
+
+- name: Emulate Sandbox Private Volume in Host
+  ansible.builtin.file:
+    path: "{{ sandbox_volume_private_mountpoint }}"
+    owner: "{{ ansible_facts.user_id }}"
+    group: "{{ ansible_facts.user_id }}"
+    state: directory
+  become: true
+
+- name: Emulate Sandbox Shared Volume in Host
+  ansible.builtin.file:
+    src: "{{ sandbox_host_volume_shared_mountpoint }}"
+    path: "{{ sandbox_volume_shared_mountpoint }}"
+    state: link
+  become: true

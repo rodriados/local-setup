@@ -1,0 +1,27 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for registering sandboxes for provisioning.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Import Sandbox Host Setup Tasks
+  ansible.builtin.import_tasks:
+    file: host/setup.yml
+
+- name: Register Sandboxes for Provisioning
+  ansible.builtin.add_host:
+    name: "sandbox-assembly/{{ sandbox_installation_request_item.name }}"
+    groups: container_provisioning
+    provisioning:
+      role: rodriados.internal/sandbox
+      entry: provision
+      tags:
+        - sandboxes
+        - development
+    sandbox_installation_item: "{{ sandbox_installation_request_item }}"
+  vars:
+    sandbox_installation_request_item:
+      name: "{{ item.name | default(item, true) }}"
+      file: "{{ item.file | default('', true) }}"
+  loop: "{{ sandbox_installation_request }}"
+  changed_when: false

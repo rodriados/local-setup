@@ -1,0 +1,24 @@
+[{{ sandbox_configuration.name }}]
+start_now=true
+{% for key, value in sandbox_configuration.items() %}
+{% if key != 'name' %}
+{% if value is not none and value != '' and value != [] %}
+{% if value is boolean %}
+{{ key }}={{ value | lower }}
+{% elif value is sequence and value is not string %}
+{% for item in value %}
+{{ key }}="{{ item }}"
+{% endfor %}
+{% else %}
+{{ key }}="{{ value }}"
+{% endif %}
+{% endif %}
+{% endif %}
+{% endfor %}
+volume={{ sandbox_volume_shared_name }}:{{ sandbox_volume_shared_mountpoint }}:rw
+volume={{ sandbox_volume_private_name }}:{{ sandbox_volume_private_mountpoint }}:rw
+init_hooks="export SANDBOX_SHARED_VOLUME={{ sandbox_volume_shared_mountpoint }}"
+init_hooks="export SANDBOX_PRIVATE_VOLUME={{ sandbox_volume_private_mountpoint }}"
+{% if (sandbox_installation_folder ~ '/init-hook.sh') is file %}
+init_hooks="{{ sandbox_installation_folder }}/init-hook.sh"
+{% endif %}

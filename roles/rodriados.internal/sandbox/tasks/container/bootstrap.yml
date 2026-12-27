@@ -1,0 +1,33 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for a sandbox container bootstrap.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Run Sandbox Container Bootstrap Routine
+  vars:
+    sandbox_bootstrap_facts:
+      - "{{ container_facts.ansible_distribution }}{{ container_facts.ansible_distribution_major_version }}"
+      - "{{ container_facts.ansible_distribution }}"
+      - "{{ container_facts.ansible_os_family }}"
+      - "{{ container_facts.ansible_system }}"
+  block:
+    - name: Run Sandbox System Bootstrap Tasks
+      ansible.builtin.include_tasks:
+        file: "{{ item }}"
+      with_first_found:
+        - files: "{{ sandbox_bootstrap_facts | product(['.yml']) | map('join') | map('lower') }}"
+          paths: [tasks/container/bootstrap]
+          skip: true
+
+    - name: Run Sandbox System Bootstrap Script
+      ansible.builtin.script:
+        cmd: "{{ item }}"
+      with_first_found:
+        - files: "{{ sandbox_bootstrap_facts | product(['.sh']) | map('join') | map('lower') }}"
+          paths: [files/bootstrap]
+          skip: true
+
+    - name: Run Sandbox General Bootstrap Script
+      ansible.builtin.script:
+        cmd: bootstrap.sh

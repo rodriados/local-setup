@@ -1,0 +1,35 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for a Ubuntu24-powered sandbox container bootstrap.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Create Temporary File for FZF
+  ansible.builtin.tempfile:
+    state: file
+    suffix: .deb
+  register:
+    sandbox_ubuntu_fzf_debfile: _task.result.path | default('', true)
+
+- name: Download Newer FZF Package
+  ansible.builtin.get_url:
+    url: http://archive.ubuntu.com/ubuntu/pool/universe/f/fzf/fzf_0.67.0-1_amd64.deb
+    dest: "{{ sandbox_ubuntu_fzf_debfile }}"
+    mode: "0755"
+
+- name: Install Downloaded FZF
+  ansible.builtin.apt:
+    deb: "{{ sandbox_ubuntu_fzf_debfile }}"
+    state: present
+    update_cache: true
+  become: true
+
+- name: Prevent FZF from Updates
+  ansible.builtin.dpkg_selections:
+    name: fzf
+    selection: hold
+  become: true
+
+- name: Import General Ubuntu Bootstrap Tasks
+  ansible.builtin.import_tasks:
+    file: container/bootstrap/ubuntu.yml

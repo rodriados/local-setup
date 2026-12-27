@@ -1,0 +1,13 @@
+---
+# Personal workspace setup automation.
+# @file The personal profile sandboxes installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Import Sandbox Registration Role
+  ansible.builtin.import_role:
+    name: rodriados.internal/sandbox
+    tasks_from: register
+  vars:
+    sandbox_installation_request: "{{ configuration.sandboxes.install | default([]) }}"
+  when: not ansible_check_mode

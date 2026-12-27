@@ -1,0 +1,17 @@
+---
+# Personal workspace setup automation.
+# @file The handlers for sandbox provisioning.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Configure Visual Studio Code Server
+  ansible.builtin.script:
+    cmd: init-vscode-server.sh
+  environment:
+    SANDBOX_SHARED_VOLUME: "{{ sandbox_volume_shared_mountpoint }}"
+    SANDBOX_PRIVATE_VOLUME: "{{ sandbox_volume_private_mountpoint }}"
+  delegate_to: "{{ sandbox_installation_name }}"
+  vars:
+    ansible_connection: containers.podman.podman
+    ansible_user: "{{ host_facts.user_id }}"
+  listen: "sandbox volumes mounted"

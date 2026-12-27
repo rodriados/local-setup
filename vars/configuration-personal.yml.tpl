@@ -65,7 +65,7 @@ node:
   packages:
     - "@fission-ai/openspec"
 
-devboxes:
+sandboxes:
   install:
     - cuda
     - php

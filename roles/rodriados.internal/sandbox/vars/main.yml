@@ -1,0 +1,13 @@
+---
+# Personal workspace setup automation.
+# @file The sandbox configuration role variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+sandbox_installation_name: "{{ sandbox_installation_item.name }}"
+sandbox_installation_file: >-
+  {{ lookup('first_found',
+      files=[sandbox_installation_item.file | default(sandbox_installation_name ~ '/config.yml', true)],
+      paths=['files', 'files/container']) }}
+sandbox_installation_folder: "{{ sandbox_installation_file | dirname }}"
+sandbox_assembly_file: "{{ sandbox_assembly_folder }}/{{ sandbox_installation_name }}.ini"

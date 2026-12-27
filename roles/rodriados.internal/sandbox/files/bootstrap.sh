@@ -1,7 +1,6 @@
----
+#!/usr/bin/env bash
 # Personal workspace setup automation.
-# @file The devbox configuration role defaults.
+# @file The bootstrap script for all sandbox containers.
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
-
-devbox_assembly_folder: "{{ ansible_user_home }}/.config/devbox/assembly"
+set -eu

@@ -25,8 +25,8 @@
     allow_duplicates: false
   when: >
     configuration.apps.install.distrobox | default(false) or
-    configuration.devboxes.install | default([]) | length > 0
-  tags: [distrobox, devboxes, development]
+    configuration.sandboxes.install | default([]) | length > 0
+  tags: [distrobox, sandboxes, development]
 
 - name: Import Google Chrome Installation Role
   ansible.builtin.import_role:

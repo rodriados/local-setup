@@ -25,8 +25,8 @@
   when: configuration.node.install | default(false)
   tags: node
 
-- name: Install Devboxes
+- name: Install Sandboxes
   ansible.builtin.import_tasks:
-    file: devboxes.yml
-  when: configuration.devboxes.install | default([]) | length > 0
-  tags: [devboxes, development]
+    file: sandboxes.yml
+  when: configuration.sandboxes.install | default([]) | length > 0
+  tags: [sandboxes, development]

@@ -1,0 +1,43 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for provisioning sandbox containers.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Load Sandbox Configuration File
+  ansible.builtin.include_vars:
+    file: "{{ sandbox_installation_file }}"
+    name: sandbox_configuration
+
+- name: Create Sandbox Private Volume
+  containers.podman.podman_volume:
+    name: "{{ sandbox_volume_private_name }}"
+    state: present
+
+- name: Write Sandbox Container Assembly File
+  ansible.builtin.template:
+    src: sandbox-assembly.ini.j2
+    dest: "{{ sandbox_assembly_file }}"
+    backup: true
+    force: true
+
+- name: Assemble Sandbox Container
+  ansible.builtin.command:
+    cmd: distrobox assemble create -v --file {{ sandbox_assembly_file }}
+  environment:
+    DBX_NON_INTERACTIVE: "1"
+    DBX_CONTAINER_MANAGER: "podman"
+  register:
+    sandbox_assembly_output: _task.result.stdout ~ _task.result.stderr
+    sandbox_container_created: "'successfully created' in sandbox_assembly_output"
+  changed_when: sandbox_container_created
+
+- name: Run Sandbox Container Setup Tasks
+  ansible.builtin.include_tasks:
+    file: container/setup.yml
+    apply:
+      delegate_to: "{{ sandbox_installation_name }}"
+      vars:
+        ansible_connection: containers.podman.podman
+        ansible_user: "{{ host_facts.user_id }}"
+  when: sandbox_container_created

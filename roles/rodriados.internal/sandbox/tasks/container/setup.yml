@@ -1,0 +1,52 @@
+---
+# Personal workspace setup automation.
+# @file The tasks for setting up a sandbox container.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Gather Sandbox Container Facts
+  ansible.builtin.setup:
+    gather_subset:
+      - all
+  delegate_facts: true
+  register:
+    container_facts: _task.result.ansible_facts
+
+- name: Ensure Mounted Volumes Ownership
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: "{{ host_facts.user_uid }}"
+    group: "{{ host_facts.user_gid }}"
+    state: directory
+  loop:
+    - "{{ sandbox_volume_shared_mountpoint }}"
+    - "{{ sandbox_volume_private_mountpoint }}"
+  notify: "sandbox volumes mounted"
+  become: true
+
+- name: Import Sandbox Container Bootstrap Tasks
+  ansible.builtin.import_tasks:
+    file: container/bootstrap.yml
+  when: not (sandbox_configuration.skip_bootstrap | default(false, true))
+
+- name: Run Sandbox Custom Bootstrap Tasks
+  ansible.builtin.include_tasks:
+    file: "{{ item }}"
+  vars:
+    sandbox_bootstrap_candidates:
+      - "{{ sandbox_configuration.bootstrap_tasks | default('', true) }}"
+      - "{{ sandbox_installation_folder ~ '/bootstrap.yml' }}"
+  with_first_found:
+    - files: "{{ sandbox_bootstrap_candidates | select('truthy') }}"
+      skip: true
+
+- name: Run Sandbox Custom Bootstrap Script
+  ansible.builtin.script:
+    cmd: "{{ item }}"
+  vars:
+    sandbox_bootstrap_candidates:
+      - "{{ sandbox_configuration.bootstrap_script | default('', true) }}"
+      - "{{ sandbox_installation_folder ~ '/bootstrap.sh' }}"
+  with_first_found:
+    - files: "{{ sandbox_bootstrap_candidates | select('truthy') }}"
+      skip: true
