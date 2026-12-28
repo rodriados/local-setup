@@ -1,0 +1,26 @@
+---
+name: run-tests-molecule
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test-molecule:
+    strategy:
+      matrix:
+        scenario: [nvm, openspec]
+      fail-fast: false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-molecule.txt
+
+      - name: Run Molecule scenario
+        run: molecule test -s "${{ matrix.scenario }}"

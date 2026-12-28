@@ -1,0 +1,10 @@
+---
+# Personal workspace setup automation.
+# @file Test variables for the NVM Molecule scenario.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+nvm_node_version: "24"
+nvm_npm_package: is-number
+
+nvm_installation_directory: "{{ ansible_facts.user_dir }}/.nvm"

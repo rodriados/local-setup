@@ -1,0 +1,27 @@
+---
+# Personal workspace setup automation.
+# @file Prepare Molecule scenario variables for Testinfra.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Prepare Scenario for Test
+  hosts: all
+  tasks:
+    - name: Prepare Optional Scenario Variables
+      when: module_varfile is exists
+      vars:
+        module_directory: "{{ lookup('env', 'MOLECULE_SCENARIO_DIRECTORY') }}"
+        module_varfile: "{{ module_directory }}/vars/main.yml"
+        module_rendered_varfile: >-
+          {{ lookup('env', 'MODULE_TEST_VARFILE', default=undef()) }}
+      block:
+        - name: Load Scenario Variables
+          ansible.builtin.include_vars:
+            file: "{{ module_varfile }}"
+          register: module_varfile_contents
+
+        - name: Export Resolved Scenario Variables
+          ansible.builtin.copy:
+            content: "{{ module_varfile_contents.ansible_facts | to_json }}"
+            dest: "{{ module_rendered_varfile }}"
+            mode: "0600"

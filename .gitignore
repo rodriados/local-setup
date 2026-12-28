@@ -1,6 +1,8 @@
 .ansible/
 .ai-playground/
+.pytest_cache/
 configuration.yml
 configuration-*.yml
 overrides.yml
 overrides-*.yml
+__pycache__/
