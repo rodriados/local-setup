@@ -6,6 +6,7 @@
 
 - name: Install Antigravity CLI
   ansible.builtin.shell:
-    cmd: curl -fsSL {{ antigravity_cli_install_url | quote }} | bash
+    cmd: >-
+      curl -fsSL {{ antigravity_cli_install_url | quote }} | bash -s -- --skip-path
     creates: "{{ ansible_user_home }}/.local/bin/agy"
   become: false
