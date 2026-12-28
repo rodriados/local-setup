@@ -1,4 +1,5 @@
 .ansible/
+.ai-playground/
 configuration.yml
 configuration-*.yml
 overrides.yml

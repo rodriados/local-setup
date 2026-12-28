@@ -1,0 +1,27 @@
+---
+# Personal workspace setup automation.
+# @file The NVM installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install NVM
+  ansible.builtin.script:
+    cmd: install-nvm.sh
+    creates: "{{ nvm_installation_directory }}/nvm.sh"
+  environment:
+    NVM_DIRECTORY: "{{ nvm_installation_directory }}"
+    NVM_PROFILE: "{{ query('dotfile', nvm_profile_hook) | first }}"
+    NVM_INSTALL_URL: "{{ nvm_install_url }}"
+  vars:
+    nvm_profile_hook: "{{ nvm_profile_hook_options[nvm_shell_target] }}"
+    nvm_profile_hook_options:
+      bash: .bash_profile
+      zsh: .zprofile
+  register:
+    nvm_installed: _task.result is skipped or _task.result.rc == 0
+    nvm_install_status: _task.result.stdout | default('') | trim
+  changed_when: nvm_install_status == 'installed'
+  when:
+    - not ansible_check_mode
+    - not (nvm_installed | default(false))
+  become: false

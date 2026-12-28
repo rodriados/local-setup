@@ -45,7 +45,7 @@
 - name: Import Shell Tasks
   ansible.builtin.import_tasks:
     file: shell.yml
-  when: configuration.shell.install | default({}) | reduce2bool or shell_nvm_required | default(false)
+  when: configuration.shell.install | default({}) | reduce2bool
   tags: shell
 
 - name: Import Dotfiles Tasks

@@ -1,0 +1,9 @@
+---
+# Personal workspace setup automation.
+# @file The NVM installation role entry-point.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Import NVM Installation Tasks
+  ansible.builtin.import_tasks:
+    file: install/nvm.yml

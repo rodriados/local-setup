@@ -1,0 +1,8 @@
+---
+# Personal workspace setup automation.
+# @file The NVM role variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+nvm_install_url: >-
+  https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh

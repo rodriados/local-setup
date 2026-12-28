@@ -1,0 +1,19 @@
+---
+# Personal workspace setup automation.
+# @file Install a global package with NPM.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Force Node.js Installation
+  ansible.builtin.import_tasks:
+    file: install/node.yml
+
+- name: "Install NPM Package: {{ nvm_npm_package }}"
+  community.general.npm:
+    name: "{{ nvm_npm_package }}"
+    state: present
+    global: true
+  environment:
+    PATH: "{{ nvm_runtime_bin }}:{{ lookup('env', 'PATH') }}"
+  when: not ansible_check_mode
+  become: false

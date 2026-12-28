@@ -18,11 +18,10 @@
       when: configuration.shell.install.zoxide | default(false)
       tags: zoxide
 
-    - name: Import NVM Tasks
-      ansible.builtin.import_tasks:
-        file: shell/nvm.yml
-      when: configuration.shell.install.nvm | default(false) or shell_nvm_required | default(false)
-      tags: [nvm, node]
-  vars:
-    shell_configuration_target: >-
-      {{ configuration.shell.target | default(ansible_facts.user_shell) | basename }}
+    - name: Import NVM Installation Role
+      ansible.builtin.import_role:
+        name: rodriados.internal/nvm
+      vars:
+        nvm_shell_target: "{{ shell_configuration_target }}"
+      when: configuration.shell.install.nvm | default(false)
+      tags: nvm

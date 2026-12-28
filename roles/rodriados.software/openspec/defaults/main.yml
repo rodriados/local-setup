@@ -1,8 +1,7 @@
 ---
 # Personal workspace setup automation.
-# @file The Node.js role defaults.
+# @file The OpenSpec role defaults.
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
-node_version: "lts/*"
-node_packages: []
+openspec_package: "@fission-ai/openspec"

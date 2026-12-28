@@ -34,6 +34,12 @@
   when: configuration.apps.install.googlechrome | default(false)
   tags: [google-chrome, browsers]
 
+- name: Import OpenSpec Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/openspec
+  when: configuration.apps.install.openspec | default(false)
+  tags: [openspec, development]
+
 - name: Import Postman Installation Role
   ansible.builtin.import_role:
     name: gantsign.postman

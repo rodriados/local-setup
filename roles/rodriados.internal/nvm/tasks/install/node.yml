@@ -1,0 +1,22 @@
+---
+# Personal workspace setup automation.
+# @file The Node.js installation tasks list.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Force NVM Installation
+  ansible.builtin.import_tasks:
+    file: install/nvm.yml
+
+- name: Select or Install Node.js with NVM
+  ansible.builtin.script:
+    cmd: install-node.sh
+  environment:
+    NVM_DIRECTORY: "{{ nvm_installation_directory }}"
+    NVM_NODE_VERSION: "{{ nvm_node_version }}"
+  register:
+    nvm_node_install_status: _task.result.stdout_lines[0] | default('', true) | trim
+    nvm_runtime_bin: _task.result.stdout_lines[1] | default('', true) | trim
+  changed_when: nvm_node_install_status == 'installed'
+  when: not ansible_check_mode
+  become: false

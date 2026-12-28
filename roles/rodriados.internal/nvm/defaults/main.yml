@@ -1,0 +1,11 @@
+---
+# Personal workspace setup automation.
+# @file The NVM role defaults.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+nvm_installation_directory: >-
+  {{ lookup('env', 'NVM_DIR') | default(ansible_user_home ~ '/.nvm', true) }}
+
+nvm_node_version: "lts/*"
+nvm_shell_target: "{{ ansible_facts.user_shell | basename }}"

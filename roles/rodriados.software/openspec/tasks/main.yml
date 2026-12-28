@@ -1,0 +1,12 @@
+---
+# Personal workspace setup automation.
+# @file The OpenSpec installation tasks.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install OpenSpec
+  ansible.builtin.import_role:
+    name: rodriados.internal/nvm
+    tasks_from: install/package
+  vars:
+    nvm_npm_package: "{{ openspec_package }}"

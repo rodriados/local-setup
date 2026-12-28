@@ -16,15 +16,6 @@
   when: configuration.apps.install | reduce2bool
   tags: apps
 
-- name: Install Node.js and Global npm Packages
-  ansible.builtin.import_role:
-    name: rodriados.internal/node
-  vars:
-    node_version: "{{ configuration.node.version | default('lts/*') }}"
-    node_packages: "{{ configuration.node.packages | default([]) }}"
-  when: configuration.node.install | default(false)
-  tags: node
-
 - name: Install Sandboxes
   ansible.builtin.import_tasks:
     file: sandboxes.yml

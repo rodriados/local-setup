@@ -1,5 +1,3 @@
 ---
 dependencies:
   - role: rodriados.profile/minimal
-    vars:
-      shell_nvm_required: "{{ configuration.node.install | default(false) }}"

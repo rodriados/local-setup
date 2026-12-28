@@ -56,14 +56,10 @@ apps:
     docker: true
     distrobox: true
     googlechrome: true
+    openspec: true
     postman: true
     spotify: true
     vscode: true
-
-node:
-  install: true
-  packages:
-    - "@fission-ai/openspec"
 
 sandboxes:
   install:
