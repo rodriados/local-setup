@@ -6,12 +6,12 @@
 set -euo pipefail
 shopt -s nullglob
 
-declare -r CUDALIB="/usr/local/cuda/lib64"
+cd /usr/local/cuda/lib64
 
 # The CUDA-runtime image provides versioned libraries such as libcudart.so.12 that
 # linkers do not use. Therefore, we add the name used by the linker, and preserve
 # any previously existing files and valid links.
-for LIBRARY in "$CUDALIB"/lib*.so.[0-9]*; do
+for LIBRARY in lib*.so.[0-9]*; do
   LINK="${LIBRARY%%.so.*}.so"
   if [[ -f "$LIBRARY" && ! -e "$LINK" ]]; then
     ln -sfn "$LIBRARY" "$LINK"
