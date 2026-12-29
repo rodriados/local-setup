@@ -1,0 +1,9 @@
+---
+name: mpi
+image: localhost/sandbox:mpi
+exported_bins:
+  - /opt/openmpi/bin/mpic++
+  - /opt/openmpi/bin/mpicc
+  - /opt/openmpi/bin/mpicxx
+  - /opt/openmpi/bin/ompi_info
+nvidia: true

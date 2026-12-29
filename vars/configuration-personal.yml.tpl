@@ -20,8 +20,6 @@ packages:
     - playerctl
     - python-is-python3
     - fonts-firacode
-    - clang
-    - ninja-build
 
 security:
   install:
@@ -64,4 +62,5 @@ apps:
 sandboxes:
   install:
     - cuda
+    - mpi
     - php

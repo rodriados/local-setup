@@ -1,0 +1,2 @@
+ucx https://github.com/openucx/ucx/releases/download/v1.23.0/ucx-1.23.0.tar.gz a4e354935de55083a7c52a81ee245bd439af96d216362dbf9c996970fc2230ce
+openmpi https://download.open-mpi.org/release/open-mpi/v5.0/openmpi-5.0.11.tar.gz 77a402c64c22f1bd8a504f76fd411df23e36e168eedce6c9bcd12c8c0cd0619a

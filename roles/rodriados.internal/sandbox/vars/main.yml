@@ -6,8 +6,7 @@
 
 sandbox_installation_name: "{{ sandbox_installation_item.name }}"
 sandbox_installation_file: >-
-  {{ lookup('first_found',
-      files=[sandbox_installation_item.file | default(sandbox_installation_name ~ '/config.yml', true)],
-      paths=['files', 'files/container']) }}
+  {{ lookup('first_found', files=[sandbox_installation_item.file |
+      default('files/containers/' ~ sandbox_installation_name ~ '/config.yml', true)]) }}
 sandbox_installation_folder: "{{ sandbox_installation_file | dirname }}"
 sandbox_assembly_file: "{{ sandbox_assembly_folder }}/{{ sandbox_installation_name }}.ini"

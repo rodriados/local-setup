@@ -1,10 +1,6 @@
 ---
 name: cuda
 image: nvidia/cuda:12.9.2-devel-ubuntu24.04
-additional_packages:
-  - build-essential
-  - cmake
-  - ninja-build
 exported_bins:
   - /usr/local/cuda-12.9/bin/nvcc
   - /usr/local/cuda-12.9/bin/compute-sanitizer
@@ -25,4 +21,3 @@ exported_bins:
   - /usr/local/cuda-12.9/bin/nvprof
   - /usr/local/cuda-12.9/bin/nvprune
 nvidia: true
-pull: false

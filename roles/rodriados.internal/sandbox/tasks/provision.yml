@@ -21,6 +21,25 @@
     backup: true
     force: true
 
+- name: Create Sandbox Container Image
+  containers.podman.podman_image:
+    name: localhost/sandbox
+    tag: "{{ sandbox_installation_name }}"
+    path: "{{ item | dirname }}"
+    build:
+      file: "{{ item }}"
+      cache: true
+      format: oci
+    state: present
+    force: true
+  with_first_found:
+    - files:
+        - "{{ sandbox_installation_folder }}/Containerfile"
+        - "{{ sandbox_installation_folder }}/Dockerfile"
+        - "images/{{ sandbox_installation_name }}.Containerfile"
+        - "images/{{ sandbox_installation_name }}.Dockerfile"
+      skip: true
+
 - name: Assemble Sandbox Container
   ansible.builtin.command:
     cmd: distrobox assemble create -v --file {{ sandbox_assembly_file }}
