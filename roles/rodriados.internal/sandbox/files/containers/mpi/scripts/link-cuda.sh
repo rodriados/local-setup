@@ -6,7 +6,7 @@
 set -euo pipefail
 shopt -s nullglob
 
-cd /usr/local/cuda/lib64
+cd /usr/local/cuda-12.9/lib64
 
 # The CUDA-runtime image provides versioned libraries such as libcudart.so.12 that
 # linkers do not use. Therefore, we add the name used by the linker, and preserve
