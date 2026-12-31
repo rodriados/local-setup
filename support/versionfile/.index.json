@@ -1,0 +1,17 @@
+{
+  "anki": {
+    "schema": "github",
+    "asset": "anki-$VERSION-linux-x86_64.tar.zst",
+    "url": "https://api.github.com/repos/ankitects/anki/releases/latest"
+  },
+  "openmpi": {
+    "schema": "openmpi",
+    "asset": "openmpi-$VERSION.tar.gz",
+    "url": "https://www.open-mpi.org/software/ompi/v5.0/downloads/releases.json"
+  },
+  "ucx": {
+    "schema": "github",
+    "asset": "ucx-$VERSION.tar.gz",
+    "url": "https://api.github.com/repos/openucx/ucx/releases/latest"
+  }
+}

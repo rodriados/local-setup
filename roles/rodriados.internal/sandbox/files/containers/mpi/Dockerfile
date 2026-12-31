@@ -8,7 +8,7 @@ RUN apt-get install -y --no-install-recommends build-essential ca-certificates c
 ARG BUILDJOBS
 
 COPY --chmod=755 scripts/install-mpi.sh /tmp/mpi/scripts/install-mpi.sh
-COPY --chmod=644 versions.txt /tmp/mpi/versions.txt
+COPY --from=versionfile /ucx /openmpi /tmp/mpi/versionfile/
 RUN /tmp/mpi/scripts/install-mpi.sh
 
 FROM nvidia/cuda:12.9.2-runtime-ubuntu24.04

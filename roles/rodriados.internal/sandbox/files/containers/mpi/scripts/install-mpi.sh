@@ -24,24 +24,14 @@ if [ -x "$MPIDIR/bin/mpirun" ]; then
   exit 0
 fi
 
-# Auxiliary function to bail out with a message.
-# @param $1 The informative message to bail out of the script with.
-# @return Never returns and kills execution.
-die () {
-  echo "$1" >&2
-  exit 1
-}
+# Read package dependencies versionfiles. Requires one file per package, with the
+# name, SHA-256 digest and download URL separated by spaces.
+read -r UCXNAME _ UCXCHECKSUM UCXURL < "$SOURCEROOT/versionfile/ucx"
+read -r MPINAME _ MPICHECKSUM MPIURL < "$SOURCEROOT/versionfile/openmpi"
 
-# Read package dependency versions file. Require one row per package, with the name,
-# download URL and SHA-256 digest separated by spaces.
-while read -r PACKAGE RELEASE || [ -n "$PACKAGE" ]; do
-  case "$PACKAGE" in
-    ucx     ) read -r UCXURL UCXCHECKSUM      ;;
-    openmpi ) read -r MPIURL MPICHECKSUM      ;;
-    *       ) die "Unknown package: $PACKAGE" ;;
-  esac <<< "$RELEASE"
-done < "$SOURCEROOT/versions.txt"
-
+# Run quick sanity checks on the versionfile entries. Each package name must match
+# its filename, and both the download URL and checksum must be non-empty.
+[[ "$UCXNAME" == ucx && "$MPINAME" == openmpi ]] || exit 1
 : "${UCXURL:?}" "${UCXCHECKSUM:?}"
 : "${MPIURL:?}" "${MPICHECKSUM:?}"
 

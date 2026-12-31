@@ -30,6 +30,8 @@
       file: "{{ item }}"
       cache: true
       format: oci
+      extra_args: >-
+        --build-context versionfile={{ versionfile | quote }}
     state: present
     force: true
   with_first_found:

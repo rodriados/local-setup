@@ -6,3 +6,5 @@
 
 ansible_user_home: "{{ lookup('env', 'HOME') }}"
 ansible_pkg_requires_become: "{{ hostvars['localhost'].ansible_facts.pkg_mgr != 'homebrew' }}"
+
+versionfile: "{{ playbook_dir }}/support/versionfile"
