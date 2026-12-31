@@ -19,7 +19,7 @@ DOCUMENTATION = r"""
       type: bool
       default: False
     avoid_local:
-      description: If True, do not consider local versions of dotfiles.   
+      description: If True, do not consider local versions of dotfiles.
       type: bool
       default: False
     local_suffix:
@@ -35,7 +35,7 @@ DOCUMENTATION = r"""
 import os
 from itertools import chain
 
-from ansible.errors import AnsibleError
+from ansible.errors import AnsibleLookupError
 from ansible.plugins.lookup import LookupBase
 
 class LookupModule(LookupBase):
@@ -49,7 +49,7 @@ class LookupModule(LookupBase):
     """
     Searches for dotfiles in the specified search paths.
     :param terms: List of dotfile names to search for.
-    :param variables: Optional variables for the lookup.
+    :param variables: The caller's context variables registry.
     :param kwargs: Additional keyword arguments:
       - must_exist: If True, only return files that exist.
       - avoid_local: If True, do not consider local versions of dotfiles.
@@ -58,6 +58,9 @@ class LookupModule(LookupBase):
     :return: List of found dotfile paths.
     """
     self.set_options(var_options = variables, direct = kwargs)
+
+    if not terms:
+      raise AnsibleLookupError('No dotfile given for lookup')
 
     self.must_exist = self.get_option('must_exist')
     self.avoid_local = self.get_option('avoid_local')
