@@ -1,0 +1,24 @@
+---
+# Personal workspace setup automation.
+# @file The Anki installation role tasks.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install Anki
+  when:
+    - ansible_facts.os_family == "Debian"
+    - ansible_facts.architecture == "x86_64"
+  become: true
+  block:
+    - name: Install Anki Dependencies
+      ansible.builtin.apt:
+        name: "{{ anki_dependencies }}"
+        cache_valid_time: 3600
+
+    - name: Run Anki Installation Script
+      ansible.builtin.script:
+        cmd: install-anki.sh
+        creates: /usr/local/share/anki/
+      environment:
+        ANKI_CHECKSUM: "{{ anki_release.sha256 }}"
+        ANKI_URL: "{{ anki_release.url }}"

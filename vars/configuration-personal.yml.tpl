@@ -50,6 +50,7 @@ drivers:
 
 apps:
   install:
+    anki: true
     antigravity: true
     docker: true
     distrobox: true

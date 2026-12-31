@@ -22,8 +22,8 @@ or values derived within the role.
    [personal template](../vars/configuration-personal.yml.tpl). Add it to your
    local configuration too if you want to exercise it on an existing setup.
 2. Import the role in [apps.yml](../roles/rodriados.profile/personal/tasks/apps.yml).
-   Give it a tag, guard the option with `default(false)` for older configurations,
-   and check any platform restrictions here.
+   Give it a tag and guard the option with `default(false)` for older
+   configurations.
 3. Implement the installer under `roles/rodriados.software/<name>/tasks/`.
    Check for the desired installed state before downloading or running an
    installer. When calling `rodriados.internal/nvm`, specify `tasks_from`
@@ -33,12 +33,15 @@ or values derived within the role.
 
 ## Example with Anki
 
-The profile handles the platform check and privilege escalation. The
+The personal profile checks whether Anki is enabled. The role checks for
+a Debian-family x86-64 system and runs the installation as root. The
 [role variables](../roles/rodriados.software/anki/vars/main.yml) use the
 [versionfile lookup](versionfile.md) to retrieve the archive metadata.
 
-The [installer](../roles/rodriados.software/anki/tasks/main.yml) checks for
-the pinned version's metadata under `/usr/local/share/anki`. It ensures
-the runtime dependencies are present even when that version is installed.
-When installation is needed, it verifies the download, extracts the archive
-and runs its installer. An `always` block cleans up the temporary directory.
+The [role](../roles/rodriados.software/anki/tasks/main.yml) ensures the
+dependencies are present on every run. If `/usr/local/share/anki/` exists,
+Ansible skips installation even when the release pin changes.
+
+For a fresh installation, the [script](../roles/rodriados.software/anki/files/install-anki.sh)
+downloads the pinned archive, verifies its SHA-256 digest and runs the
+official installer. It removes the temporary directory on exit.

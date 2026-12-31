@@ -4,6 +4,12 @@
 # @author Rodrigo Siqueira <me@rodriados.com>
 # @copyright 2026-present Rodrigo Siqueira
 
+- name: Import Anki Installation Role
+  ansible.builtin.import_role:
+    name: rodriados.software/anki
+  when: configuration.apps.install.anki | default(false)
+  tags: [anki, education]
+
 - name: Import Antigravity Installation Role
   ansible.builtin.import_role:
     name: rodriados.software/antigravity
