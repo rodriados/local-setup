@@ -1,0 +1,19 @@
+---
+# Personal workspace setup automation.
+# @file Anki installation role variables.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+anki_release: "{{ lookup('versionfile', 'anki') }}"
+anki_dependencies:
+  - curl
+  - lame
+  - libnss3
+  - libxcb-cursor0
+  - libxcb-icccm4
+  - libxcb-keysyms1
+  - libxcb-xinerama0
+  - libxdamage1
+  - mpv
+  - xdg-utils
+  - zstd

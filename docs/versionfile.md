@@ -93,6 +93,7 @@ a different directory for just one call, supply the `directory` argument.
 anki_release: "{{ lookup('versionfile', 'anki', directory='/path/to/pins') }}"
 ```
 
-The [Anki role](../roles/rodriados.software/anki/tasks/main.yml) passes
-`anki_release.url` to `get_url` and prefixes the checksum with `sha256:`.
+The [Anki role](../roles/rodriados.software/anki/tasks/main.yml) passes the
+archive URL and checksum to its installer through `ANKI_URL` and
+`ANKI_CHECKSUM`. Changing the pin affects fresh installations only.
 For container builds, see [sandboxes](sandboxes.md).

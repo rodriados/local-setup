@@ -10,7 +10,7 @@ jobs:
   test-molecule:
     strategy:
       matrix:
-        scenario: [nvm, openspec]
+        scenario: [anki, nvm, openspec]
       fail-fast: false
     runs-on: ubuntu-latest
     steps:

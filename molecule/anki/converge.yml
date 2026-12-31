@@ -1,0 +1,17 @@
+---
+# Personal workspace setup automation.
+# @file Install Anki for the Molecule scenario.
+# @author Rodrigo Siqueira <me@rodriados.com>
+# @copyright 2026-present Rodrigo Siqueira
+
+- name: Install Anki
+  hosts: local-setup-anki
+  vars:
+    # The test container runs as root and has no sudo.
+    ansible_become: false
+    ansible_root: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+    versionfile: "{{ ansible_root }}/support/versionfile"
+  tasks:
+    - name: Install Anki
+      ansible.builtin.include_role:
+        name: rodriados.software/anki

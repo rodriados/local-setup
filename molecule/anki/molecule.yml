@@ -1,0 +1,29 @@
+---
+prerun: false
+dependency:
+  enabled: false
+driver:
+  name: docker
+platforms:
+  - name: local-setup-anki
+    image: python:3.13-bookworm
+    pre_build_image: true
+provisioner:
+  name: ansible
+  env:
+    ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/roles"
+    ANSIBLE_LOOKUP_PLUGINS: "${MOLECULE_PROJECT_DIRECTORY}/plugins/lookup"
+verifier:
+  name: testinfra
+  options:
+    connection: docker
+    hosts: local-setup-anki
+scenario:
+  test_sequence:
+    - destroy
+    - syntax
+    - create
+    - converge
+    - idempotence
+    - verify
+    - destroy
